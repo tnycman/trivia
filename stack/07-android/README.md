@@ -64,7 +64,7 @@ The native Android client. It has the same features as iOS and must hold its fra
 
    **Log these signals; never penalise accessibility users.**
 8. **Push.** Send through FCM HTTP v1 to individual tokens, not topics. Ask for `POST_NOTIFICATIONS` in context, on "Remind me". ([FCM v1](https://firebase.google.com/docs/cloud-messaging/send/v1-api))
-9. **Language.** Use `generateLocaleConfig = true` and `AppCompatDelegate.setApplicationLocales` (sq/en). ([app languages](https://developer.android.com/guide/topics/resources/app-languages))
+9. **Language.** Use `generateLocaleConfig = true` and `AppCompatDelegate.setApplicationLocales` (sq/en) from an `AppCompatActivity`, with `autoStoreLocales` for Android 12 and lower. On first launch with no app language set, a SIM country (else phone region) of AL/XK/MK selects Albanian, once (UF-11, research 18). ([app languages](https://developer.android.com/guide/topics/resources/app-languages))
 10. **Credentials.**
     - The DPoP key is a Keystore EC P-256 key, StrongBox-backed where available, with user authentication required for the step-up key.
     - Tokens are encrypted before they are written to DataStore: `datastore-tink` `AeadSerializer` over Tink `AndroidKeystore.getAead()` (AES-256-GCM, key only in Keystore; ID-9, research 17). The session file is excluded from backup and device transfer.

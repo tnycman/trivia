@@ -33,5 +33,6 @@ android/
 There is no JDK or Android SDK in this workspace. `.github/workflows/android-ci.yml` compiles the build logic and every module, runs the unit tests (including the shared shuffle vectors), builds the debug APK and runs lint, using the committed Gradle 9.9.2 wrapper (`./gradlew`).
 
 - **Sign-in (Phase 1):** phone and code screens against the backend's `AuthService`. Debug builds talk to `http://127.0.0.1:8081` with a dev integrity stand-in. Run `adb reverse tcp:8081 tcp:8081` (phone over USB or emulator), then the backend with `AUTH_DEV_MODE=1 PUBLIC_BASE_URL=http://127.0.0.1:8081 ADDR=127.0.0.1:8081`. CI keeps each debug APK as the `app-debug` artifact.
+- **Language (UF-11):** a Shqip / English switch at the top of the screen. First launch picks Albanian when the SIM country (or, with no SIM, the phone's region) is AL, XK or MK; otherwise the phone's language decides (research 18).
 - **Release builds are blocked on purpose:** they fail at compile time until the production API address and Play Integrity exist (research 17).
 - **Not yet:** the benchmark modules (Phase 3).

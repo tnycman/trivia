@@ -20,4 +20,7 @@ dependencies {
     implementation(project(":core:network"))
     implementation(project(":feature:auth:impl"))
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.datastore.preferences)
+    testImplementation(libs.junit)
 }
