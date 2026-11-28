@@ -37,5 +37,11 @@ jobs:
         run: ./gradlew testDebugUnitTest
       - name: Debug APK
         run: ./gradlew :app:assembleDebug
+      - name: Keep the debug APK for installing on a test device
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: app-debug
+          path: android/app/build/outputs/apk/
+          if-no-files-found: error
       - name: Lint
         run: ./gradlew lintDebug
