@@ -94,9 +94,11 @@ Checked in the published source jars and docs on 2026-11-28:
 | [ConnectOkHttpClient.kt v0.10.0](https://github.com/connectrpc/connect-kotlin/blob/v0.10.0/okhttp/src/main/kotlin/com/connectrpc/okhttp/ConnectOkHttpClient.kt) | network `IOException` → `cause = ConnectException(code, …)`, so sign-in sees network failures as Connect codes |
 
 Settled:
-- **Debug-only wiring.** `src/debug` holds the API address (`http://10.0.2.2:8081`), the dev integrity stand-in and the cleartext rule for `10.0.2.2` only. `main` allows HTTPS only.
+- **Debug-only wiring.** `src/debug` holds the API address (`http://127.0.0.1:8081`), the dev integrity stand-in and the cleartext rule for `127.0.0.1` only. `main` allows HTTPS only.
+  - The first version used `10.0.2.2`, which works only on the emulator. `adb reverse` reaches both a real phone (over USB) and the emulator: the [adb manual](https://android.googlesource.com/platform/packages/modules/adb/+/refs/heads/main/docs/user/adb.1.md) lists `reverse … REMOTE LOCAL`, "Reverse socket connection using … tcp:PORT".
+  - The network security config docs count `127.0.0.1` as localhost: "a numerical IP address and InetAddress.isLoopback() is true (for example, 127.0.0.1 or [::1])".
 - **Release builds stop at compile time.** Hilt cannot satisfy `ApiConfig` and `IntegrityTokens` in release, so a release build fails until the production API and Play Integrity exist. Dev attestation therefore can never ship.
-- **The dev backend must use the address the app signs.** The server checks `htu` against `PUBLIC_BASE_URL`, so the dev backend runs with `PUBLIC_BASE_URL=http://10.0.2.2:8081`.
+- **The dev backend must use the address the app signs.** The server checks `htu` against `PUBLIC_BASE_URL`, so the dev backend runs with `PUBLIC_BASE_URL=http://127.0.0.1:8081` (and `ADDR=127.0.0.1:8081`, so it is reachable only from this PC).
 - **No navigation library yet.** The two steps are state in one ViewModel. The app owns navigation once more screens exist.
 
 Open:

@@ -7,14 +7,14 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 
 /**
- * Debug builds only: the emulator reaches the workstation's 127.0.0.1 at 10.0.2.2 (Android emulator
- * networking docs), where the backend runs with AUTH_DEV_MODE=1. Release has no such bindings.
+ * Debug builds only: `adb reverse tcp:8081 tcp:8081` carries the device's 127.0.0.1:8081 to the
+ * workstation (phone over USB or emulator), where the backend runs with AUTH_DEV_MODE=1. Release has no such bindings.
  */
 @Module
 @InstallIn(SingletonComponent::class)
 object DebugModule {
     @Provides
-    fun apiConfig(): ApiConfig = ApiConfig("http://10.0.2.2:8081")
+    fun apiConfig(): ApiConfig = ApiConfig("http://127.0.0.1:8081")
 
     @Provides
     fun integrityTokens(): IntegrityTokens = DevIntegrityTokens
