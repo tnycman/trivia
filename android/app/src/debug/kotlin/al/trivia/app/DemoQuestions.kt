@@ -3,6 +3,9 @@ package al.trivia.app
 /** Debug only: sample general-knowledge questions in the show's language. Owner review pending. */
 internal data class DemoQuestion(val text: String, val options: List<String>, val correct: Int)
 
+/** Canonical option ids, as `cue.v1.Option.option_id` describes them. */
+internal val demoOptionIds = listOf("a", "b", "c")
+
 internal val demoQuestions = listOf(
     DemoQuestion("Cili është kryeqyteti i Shqipërisë?", listOf("Durrësi", "Tirana", "Shkodra"), 1),
     DemoQuestion("Sa ngjyra ka flamuri shqiptar?", listOf("Dy", "Tre", "Katër"), 0),
