@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Albanian is the default language (app/src/main/res/resources.properties). Owner review pending. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="sq">
+    <string name="home_next_show">Shfaqja e radhës</string>
+    <string name="home_starts_in">Fillon pas</string>
+    <string name="home_starting">Shfaqja po fillon!</string>
+    <string name="home_prize">Çmimi</string>
+    <string name="home_no_show">Ende nuk ka shfaqje të planifikuar.</string>
+    <string name="home_days">ditë</string>
+    <string name="home_hours">orë</string>
+    <string name="home_minutes">min</string>
+    <string name="home_seconds">sek</string>
+</resources>
