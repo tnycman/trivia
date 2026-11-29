@@ -1,10 +1,9 @@
 package al.trivia.feature.auth.impl
 
+import al.trivia.core.data.SessionManager
 import al.trivia.core.data.SignInRepository
 import al.trivia.core.data.StartOutcome
 import al.trivia.core.data.VerifyOutcome
-import al.trivia.core.datastore.Sessions
-import al.trivia.core.datastore.StoredSession
 import al.trivia.core.v1.OtpChannel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -22,7 +21,7 @@ import javax.inject.Inject
 @HiltViewModel
 class SignInViewModel @Inject constructor(
     private val signIn: SignInRepository,
-    private val sessions: Sessions,
+    private val session: SessionManager,
 ) : ViewModel() {
     private val mutableState = MutableStateFlow(SignInState())
     val state: StateFlow<SignInState> = mutableState.asStateFlow()
@@ -56,7 +55,7 @@ class SignInViewModel @Inject constructor(
         val current = mutableState.value
         when (val outcome = signIn.verify(current.otpRequestId, current.code)) {
             is VerifyOutcome.SignedIn -> {
-                sessions.save(StoredSession(outcome.session.userId, outcome.session.refreshToken))
+                session.signedIn(outcome.session)
                 mutableState.update { it.copy(step = SignInStep.Done) }
             }
             VerifyOutcome.WrongCode -> fail(SignInError.WrongCode)

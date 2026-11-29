@@ -1,6 +1,7 @@
 package al.trivia.feature.auth.impl
 
 import al.trivia.core.attestation.IntegrityTokens
+import al.trivia.core.data.SessionManager
 import al.trivia.core.data.SignInRepository
 import al.trivia.core.datastore.Sessions
 import al.trivia.core.datastore.StoredSession
@@ -55,7 +56,7 @@ class SignInViewModelTest {
     @Before
     fun setUp() {
         Dispatchers.setMain(UnconfinedTestDispatcher())
-        viewModel = SignInViewModel(SignInRepository(auth, integrity), sessions)
+        viewModel = SignInViewModel(SignInRepository(auth, integrity), SessionManager(auth, sessions) { 0L })
     }
 
     @After

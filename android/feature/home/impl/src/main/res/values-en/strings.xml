@@ -10,4 +10,5 @@
     <string name="home_hours">hrs</string>
     <string name="home_minutes">min</string>
     <string name="home_seconds">sec</string>
+    <string name="home_sign_out">Sign out</string>
 </resources>

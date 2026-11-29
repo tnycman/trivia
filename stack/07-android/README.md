@@ -68,6 +68,7 @@ The native Android client. It has the same features as iOS and must hold its fra
 10. **Credentials.**
     - The DPoP key is a Keystore EC P-256 key, StrongBox-backed where available, with user authentication required for the step-up key.
     - Tokens are encrypted before they are written to DataStore: `datastore-tink` `AeadSerializer` over Tink `AndroidKeystore.getAead()` (AES-256-GCM, key only in Keystore; ID-9, research 17). The session file is excluded from backup and device transfer.
+    - `SessionManager` keeps the session alive (ID-11, research 19). It runs one refresh at a time and keeps the access token in memory only. It refreshes when less than 60 s is left (AppAuth-Android) and once after an `UNAUTHENTICATED` call, each time with a new proof. If `RefreshSession` answers `UNAUTHENTICATED`, it clears the session. Sign-out always clears locally.
 
 ## Rules for this codebase
 - No feature module may depend on another feature's `impl`.

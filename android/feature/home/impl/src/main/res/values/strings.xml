@@ -11,4 +11,5 @@
     <string name="home_hours">orë</string>
     <string name="home_minutes">min</string>
     <string name="home_seconds">sek</string>
+    <string name="home_sign_out">Dil</string>
 </resources>

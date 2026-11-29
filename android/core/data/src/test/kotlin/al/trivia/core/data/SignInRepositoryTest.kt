@@ -1,6 +1,7 @@
 package al.trivia.core.data
 
 import al.trivia.core.attestation.IntegrityTokens
+import al.trivia.core.network.DpopAuthorization
 import al.trivia.core.network.DpopProofs
 import al.trivia.core.network.connectClient
 import al.trivia.core.security.DeviceKey
@@ -14,6 +15,8 @@ import al.trivia.core.v1.StartOtpResult
 import al.trivia.core.v1.attestResponse
 import al.trivia.core.v1.getAttestationChallengeResponse
 import al.trivia.core.v1.session
+import al.trivia.core.v1.signOutRequest
+import al.trivia.core.v1.signOutResponse
 import al.trivia.core.v1.startOtpResponse
 import al.trivia.core.v1.verifyOtpResponse
 import com.connectrpc.Code
@@ -28,9 +31,11 @@ import okio.Buffer
 import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.security.KeyPairGenerator
+import java.security.MessageDigest
 import java.security.Signature
 import java.security.interfaces.ECPublicKey
 import java.security.spec.ECGenParameterSpec
@@ -53,10 +58,8 @@ class SignInRepositoryTest {
     private val integrity = object : IntegrityTokens {
         override suspend fun token(challenge: ByteArray) = "integrity-" + challenge.decodeToString()
     }
-    private val repository = SignInRepository(
-        AuthServiceClient(connectClient(server.url("/").toString(), OkHttpClient(), DpopProofs(deviceKey))),
-        integrity,
-    )
+    private val auth = AuthServiceClient(connectClient(server.url("/").toString(), OkHttpClient(), DpopProofs(deviceKey)))
+    private val repository = SignInRepository(auth, integrity)
 
     @After
     fun close() = server.close()
@@ -130,6 +133,29 @@ class SignInRepositoryTest {
         replyError(503, "unavailable")
         assertEquals(VerifyOutcome.Failed(Code.UNAVAILABLE), repository.verify("r1", "000000"))
     }
+
+    @Test
+    fun accessTokenGoesInTheAuthorizationHeaderAndTheProofsAth() = runBlocking {
+        reply(signOutResponse {})
+        auth.signOut(signOutRequest { refreshToken = "r" }, DpopAuthorization.headers("tok"))
+        val request = server.takeRequest()
+        assertEquals("DPoP tok", request.headers["Authorization"])
+        assertProofMatches(request)
+        val sha = MessageDigest.getInstance("SHA-256").digest("tok".toByteArray(Charsets.US_ASCII))
+        assertEquals(Base64.getUrlEncoder().withoutPadding().encodeToString(sha), proofClaims(request).getString("ath"))
+    }
+
+    @Test
+    fun callsWithoutAnAccessTokenHaveNoAth() = runBlocking {
+        reply(signOutResponse {})
+        auth.signOut(signOutRequest { refreshToken = "r" })
+        val request = server.takeRequest()
+        assertEquals(null, request.headers["Authorization"])
+        assertFalse(proofClaims(request).has("ath"))
+    }
+
+    private fun proofClaims(request: RecordedRequest) =
+        JSONObject(String(Base64.getUrlDecoder().decode(request.headers["DPoP"]!!.split('.')[1]), Charsets.UTF_8))
 
     private fun reply(message: MessageLite) = server.enqueue(
         MockResponse.Builder()
