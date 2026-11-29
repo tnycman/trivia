@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_demo_video">Demo video</string>
+    <string name="live_viewers">%1$s watching</string>
+    <string name="live_lobby">The show starts soon…</string>
+    <string name="live_question_of">Question %1$d of %2$d</string>
+    <string name="live_players_left">%1$s players left</string>
+    <string name="live_out">You\'re out. Keep watching!</string>
+    <string name="live_like">Like</string>
+    <string name="live_won">You won!</string>
+    <string name="live_lost">Better luck next time!</string>
+    <string name="live_your_share">Your share: %1$s</string>
+    <string name="live_winners">%1$s winners split %2$s</string>
+    <string name="live_back">Back</string>
+</resources>

@@ -3,3 +3,7 @@ plugins {
 }
 
 android { namespace = "al.trivia.core.ui" }
+
+dependencies {
+    testImplementation(libs.junit)
+}

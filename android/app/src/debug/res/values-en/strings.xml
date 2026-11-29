@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="demo_video_none">No host video yet.</string>
+    <string name="demo_video_ready">Host video ready. Open Trivia and join the show.</string>
+    <string name="demo_video_copying">Copying…</string>
+    <string name="demo_video_failed">Copy failed. Try again.</string>
+    <string name="demo_video_choose">Choose video</string>
+    <string name="demo_video_remove">Remove video</string>
+</resources>

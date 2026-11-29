@@ -38,6 +38,8 @@ build/
 local.properties
 *.keystore
 *.jks
+# Owner's local host video for the live-show demo: never committed
+/android/app/src/debug/assets/
 
 # Secrets: never commit (Secrets Manager only)
 .env
