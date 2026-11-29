@@ -62,6 +62,7 @@ Each item below either takes calendar time outside our control or has a default 
 | `auth`: challenge, App Attest server verification (9 checks plus assertions), Play Integrity standard-request decode | BE |
 | `auth`: OTP pipeline (attestation → limits → line type → pumping score → send), two SMS providers with failover, WhatsApp/Viber templates, conversion-rate metric | BE |
 | `auth`: EdDSA `at+jwt`, DPoP proof validation and nonces, refresh rotation with family revocation | BE |
+| `auth`: a lost `RefreshSession` reply must not sign the player out (ID-10). Research first, then a short reuse window for the previous token, same device key only, length as config. Before the exit test | BE |
 | `profile`: users, devices, profile, push-token registration | BE |
 | Aurora PG 17 in dev and staging, goose migrations, sqlc, RDS Proxy (`QueryExecModeExec`) | BE INF |
 | iOS: App Attest key lifecycle, Secure Enclave DPoP key, OTP screens, in-app language picker (sq/en), String Catalogs | IOS |
