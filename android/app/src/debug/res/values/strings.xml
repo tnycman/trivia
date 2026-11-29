@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug only: the host-video helper. Albanian is the default language. Owner review pending. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="sq">
+    <string name="demo_video_label" translatable="false">Trivia video</string>
+    <string name="demo_video_none">Nuk ka ende video të prezantuesit.</string>
+    <string name="demo_video_ready">Video e prezantuesit është gati. Hap Trivia dhe hyr në shfaqje.</string>
+    <string name="demo_video_copying">Po kopjohet…</string>
+    <string name="demo_video_failed">Kopjimi dështoi. Provo përsëri.</string>
+    <string name="demo_video_choose">Zgjidh videon</string>
+    <string name="demo_video_remove">Hiq videon</string>
+</resources>

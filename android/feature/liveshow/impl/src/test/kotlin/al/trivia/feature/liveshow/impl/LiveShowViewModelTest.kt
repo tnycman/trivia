@@ -97,6 +97,7 @@ class LiveShowViewModelTest {
         show.events.tryEmit(LiveShowEvent.Reveal(index, correct, listOf(1L, 1L, 5L), 5L))
 
     private class FakeShow : LiveShow {
+        override val videoUri: String? = null
         override val events = MutableSharedFlow<LiveShowEvent>(extraBufferCapacity = 16)
         val answers = mutableListOf<Pair<Int, Int>>()
 

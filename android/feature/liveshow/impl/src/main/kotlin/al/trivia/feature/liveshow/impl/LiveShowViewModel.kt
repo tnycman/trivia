@@ -17,6 +17,7 @@ import javax.inject.Inject
 class LiveShowViewModel @Inject constructor(private val show: LiveShow) : ViewModel() {
     private val mutableState = MutableStateFlow(LiveShowState())
     val state: StateFlow<LiveShowState> = mutableState.asStateFlow()
+    val videoUri: String? = show.videoUri
 
     init {
         viewModelScope.launch { show.events.collect(::onEvent) }

@@ -21,7 +21,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 fun LiveShowRoute(onLeave: () -> Unit, viewModel: LiveShowViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     Box(Modifier.fillMaxSize()) {
-        FakeStream(Modifier.fillMaxSize())
+        val video = viewModel.videoUri
+        if (video != null) StreamVideo(video, Modifier.fillMaxSize()) else FakeStream(Modifier.fillMaxSize())
         Column(
             Modifier.fillMaxSize().safeDrawingPadding().padding(TokensBase.spaceMd),
             verticalArrangement = Arrangement.spacedBy(TokensBase.spaceSm),

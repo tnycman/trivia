@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.launch
 
 /** Debug only: a scripted show with random crowd numbers, emitting the same events real cues will. */
-internal class DemoLiveShow : LiveShow {
+internal class DemoLiveShow(override val videoUri: String?) : LiveShow {
     private val myLikes = AtomicLong()
 
     override val events: Flow<LiveShowEvent> = channelFlow {
