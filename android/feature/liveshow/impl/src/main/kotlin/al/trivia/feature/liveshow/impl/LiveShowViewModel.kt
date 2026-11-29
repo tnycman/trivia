@@ -37,7 +37,7 @@ class LiveShowViewModel @Inject constructor(private val show: LiveShow) : ViewMo
             is LiveShowEvent.Pulse -> it.copy(viewers = event.viewers, likes = event.likes)
             is LiveShowEvent.QuestionOpen -> it.copy(question = event, open = true, picked = null, reveal = null)
             is LiveShowEvent.QuestionClosed -> it.copy(open = false)
-            is LiveShowEvent.Reveal -> it.copy(reveal = event, out = it.out || it.picked != event.correctOption)
+            is LiveShowEvent.Reveal -> it.copy(reveal = event, playersLeft = event.playersRemaining, out =it.out || it.picked != event.correctOption)
             is LiveShowEvent.Final -> it.copy(question = null, reveal = null, final = event)
         }
     }

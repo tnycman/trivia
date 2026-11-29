@@ -75,6 +75,15 @@ class LiveShowViewModelTest {
     }
 
     @Test
+    fun playersLeftStaysIntoTheNextQuestion() {
+        assertNull(viewModel.state.value.playersLeft)
+        open(1)
+        reveal(1, correct = 2)
+        open(2)
+        assertEquals(5L, viewModel.state.value.playersLeft)
+    }
+
+    @Test
     fun pulseUpdatesCounts() {
         show.events.tryEmit(LiveShowEvent.Pulse(viewers = 120, likes = 7))
         assertEquals(120L, viewModel.state.value.viewers)

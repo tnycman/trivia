@@ -9,6 +9,7 @@ data class LiveShowState(
     val open: Boolean = false,
     val picked: Int? = null,
     val reveal: LiveShowEvent.Reveal? = null,
+    val playersLeft: Long? = null,
     val out: Boolean = false,
     val final: LiveShowEvent.Final? = null,
 ) {
