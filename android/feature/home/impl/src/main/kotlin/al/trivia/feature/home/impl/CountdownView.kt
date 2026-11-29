@@ -4,21 +4,25 @@ import al.trivia.core.designsystem.generated.TokensBase
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import java.time.Instant
 import kotlinx.coroutines.delay
 
-/** Days, hours, minutes and seconds to the start, ticking each second; "starting" once it is reached. */
+/** Days, hours, minutes and seconds to the start, ticking each second; "starting" and Join once it is reached. */
 @Composable
-internal fun CountdownView(startsAt: Instant) {
+internal fun CountdownView(startsAt: Instant, onJoin: () -> Unit) {
     val now by produceState(Instant.now()) {
         while (true) {
             delay(1_000)
@@ -33,6 +37,9 @@ internal fun CountdownView(startsAt: Instant) {
             fontWeight = FontWeight(TokensBase.fontWeightBold),
             color = MaterialTheme.colorScheme.primary,
         )
+        Button(onClick = onJoin, modifier = Modifier.fillMaxWidth().heightIn(min = TokensBase.touchMin)) {
+            Text(stringResource(R.string.home_join))
+        }
         return
     }
     Text(stringResource(R.string.home_starts_in), color = MaterialTheme.colorScheme.onSurfaceVariant)

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Albanian is the default language (app/src/main/res/resources.properties). Owner review pending. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="sq">
+    <string name="live_badge" translatable="false">LIVE</string>
+    <string name="live_demo_video">Video demo</string>
+    <string name="live_viewers">%1$s shikues</string>
+    <string name="live_lobby">Shfaqja fillon së shpejti…</string>
+    <string name="live_question_of">Pyetja %1$d nga %2$d</string>
+    <string name="live_players_left">Kanë mbetur %1$s lojtarë</string>
+    <string name="live_out">Ke dalë nga loja. Vazhdo të shikosh!</string>
+    <string name="live_like">Pëlqej</string>
+    <string name="live_won">Fitove!</string>
+    <string name="live_lost">Më shumë fat herën tjetër!</string>
+    <string name="live_your_share">Pjesa jote: %1$s</string>
+    <string name="live_winners">%1$s fitues ndajnë %2$s</string>
+    <string name="live_back">Kthehu</string>
+</resources>

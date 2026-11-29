@@ -1,6 +1,7 @@
 package al.trivia.app
 
 import al.trivia.core.attestation.IntegrityTokens
+import al.trivia.core.data.LiveShow
 import al.trivia.core.data.NextShows
 import dagger.Module
 import dagger.Provides
@@ -22,6 +23,9 @@ object DebugModule {
 
     @Provides
     fun nextShows(): NextShows = SampleNextShows
+
+    @Provides
+    fun liveShow(): LiveShow = DemoLiveShow()
 }
 
 /** AUTH_DEV_MODE accepts any non-empty token (backend/internal/auth/attest/dev.go). */

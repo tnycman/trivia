@@ -2,6 +2,7 @@ package al.trivia.feature.home.impl
 
 import al.trivia.core.data.NextShow
 import al.trivia.core.designsystem.generated.TokensBase
+import al.trivia.core.ui.formatMoney
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,7 +21,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 /** Home: the next show's countdown and prize (PLAN Phase 1). */
 @Composable
-fun HomeRoute(viewModel: HomeViewModel = hiltViewModel()) {
+fun HomeRoute(onJoin: () -> Unit, viewModel: HomeViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     Column(
         Modifier.fillMaxSize().padding(TokensBase.spaceLg),
@@ -29,19 +30,19 @@ fun HomeRoute(viewModel: HomeViewModel = hiltViewModel()) {
     ) {
         when (val current = state) {
             HomeState.Loading -> Unit
-            is HomeState.Ready -> current.show?.let { NextShowDetails(it) } ?: NoShow()
+            is HomeState.Ready -> current.show?.let { NextShowDetails(it, onJoin) } ?: NoShow()
         }
     }
 }
 
 @Composable
-private fun NextShowDetails(show: NextShow) {
+private fun NextShowDetails(show: NextShow, onJoin: () -> Unit) {
     Text(stringResource(R.string.home_next_show), color = MaterialTheme.colorScheme.onSurfaceVariant)
     Text(show.title, fontSize = TokensBase.fontSizeTitle, fontWeight = FontWeight(TokensBase.fontWeightBold))
-    CountdownView(show.startsAt)
+    CountdownView(show.startsAt, onJoin)
     Text(stringResource(R.string.home_prize), color = MaterialTheme.colorScheme.onSurfaceVariant)
     Text(
-        formatPrize(show.prizeMinor, show.currency, LocalConfiguration.current.locales[0]),
+        formatMoney(show.prizeMinor, show.currency, LocalConfiguration.current.locales[0]),
         color = MaterialTheme.colorScheme.primary,
         fontSize = TokensBase.fontSizeTimer,
         fontWeight = FontWeight(TokensBase.fontWeightBold),
