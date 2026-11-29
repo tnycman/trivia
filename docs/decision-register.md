@@ -71,7 +71,7 @@ Every choice that has to be settled before the build continues. Each row cites w
 | UF-8 | Chat when on | Panel visible; a player connects when they open it; rooms of up to 5k. **Producers set slow mode per show** (default 1 message per 10 s per user) | Producer-configurable | **SETTLED 2026-11-25** |
 | UF-9 | Leaderboards | country, city, diaspora vs homeland; weekly + all-time | As MP | **SETTLED 2026-11-25** |
 | UF-10 | Winners wall | **Opt-in, asked when the winner claims.** Shown (first name, city, amount) only with consent | — | **SETTLED 2026-11-25** |
-| UF-11 | App language | Albanian first, English second; in-app picker; default Albanian when the region is AL/XK/MK | As proposed (iOS has no Albanian system language) | **SETTLED 2026-11-25** |
+| UF-11 | App language | Albanian first, English second; in-app picker; default Albanian when the region is AL/XK/MK | As proposed (iOS has no Albanian system language). "Region" = the SIM's country, or the phone's region setting when there is no SIM; applied once, only while no app language is set (research 18, 2026-11-28) | **SETTLED 2026-11-25** |
 | UF-12 | Website languages | sq (default), en, mk | As proposed | **SETTLED 2026-11-25** |
 | UF-13 | Launch features | as MP §1 "Features at launch" | As MP | **SETTLED 2026-11-25** |
 | UF-14 | Post-launch / later features | as MP §1 | As MP | **SETTLED 2026-11-25** |
