@@ -17,7 +17,7 @@ import androidx.compose.ui.text.font.FontWeight
 
 /** Lower-third strip: timer ring with the question number, the question, then the options (side by side when they fit). */
 @Composable
-internal fun QuestionCard(state: LiveShowState, onPick: (Int) -> Unit, modifier: Modifier = Modifier) {
+internal fun QuestionCard(state: LiveShowState, onPick: (String) -> Unit, modifier: Modifier = Modifier) {
     val question = state.question ?: return
     val reveal = state.reveal?.takeIf { it.index == question.index }
     Column(
@@ -36,15 +36,17 @@ internal fun QuestionCard(state: LiveShowState, onPick: (Int) -> Unit, modifier:
                 fontWeight = FontWeight(TokensBase.fontWeightSemibold),
             )
         }
-        Options(question.options) { i, compact, optionModifier ->
+        Options(state.options.map { it.text }) { i, compact, optionModifier ->
+            val option = state.options[i]
+            val count = reveal?.let { it.optionCounts[option.id] ?: 0L }
             OptionRow(
-                text = question.options[i],
-                look = optionLook(i, state.picked, reveal),
-                share = reveal?.let { it.optionCounts[i].toFloat() / it.optionCounts.sum().coerceAtLeast(1) },
-                count = reveal?.optionCounts?.get(i),
+                text = option.text,
+                look = optionLook(option.id, state.picked, reveal),
+                share = reveal?.let { (it.optionCounts[option.id] ?: 0L).toFloat() / it.optionCounts.values.sum().coerceAtLeast(1) },
+                count = count,
                 enabled = state.open && !state.out && state.picked == null,
                 compact = compact,
-                onClick = { onPick(i) },
+                onClick = { onPick(option.id) },
                 modifier = optionModifier,
             )
         }

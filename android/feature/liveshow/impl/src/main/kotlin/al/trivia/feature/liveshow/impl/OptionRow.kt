@@ -29,9 +29,9 @@ import androidx.compose.ui.unit.dp
 internal enum class OptionLook { Idle, Picked, Correct, WrongPick, Other }
 
 /** Before the reveal only the pick is marked; the correct option is known only from the reveal. */
-internal fun optionLook(option: Int, picked: Int?, reveal: LiveShowEvent.Reveal?): OptionLook = when {
+internal fun optionLook(option: String, picked: String?, reveal: LiveShowEvent.Reveal?): OptionLook = when {
     reveal == null -> if (option == picked) OptionLook.Picked else OptionLook.Idle
-    option == reveal.correctOption -> OptionLook.Correct
+    option == reveal.correctOptionId -> OptionLook.Correct
     option == picked -> OptionLook.WrongPick
     else -> OptionLook.Other
 }

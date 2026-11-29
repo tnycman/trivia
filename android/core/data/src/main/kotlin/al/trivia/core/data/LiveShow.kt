@@ -7,9 +7,13 @@ interface LiveShow {
     /** The show's video, or null when there is none to play. */
     val videoUri: String?
 
+    /** The player's `JoinShowResponse.shuffle_seed` for the per-player option order. */
+    val shuffleSeed: ByteArray
+
     val events: Flow<LiveShowEvent>
 
-    suspend fun answer(questionIndex: Int, optionIndex: Int)
+    /** Sends the option id, never its position on screen. */
+    suspend fun answer(questionId: String, optionId: String)
 
     fun like()
 }

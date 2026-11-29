@@ -4,20 +4,23 @@ package al.trivia.core.data
 sealed interface LiveShowEvent {
     data class Pulse(val viewers: Long, val likes: Long) : LiveShowEvent
 
+    /** [options] in canonical order, as the cue sends them; the app shuffles them per player. */
     data class QuestionOpen(
         val index: Int,
         val total: Int,
+        val questionId: String,
         val text: String,
-        val options: List<String>,
+        val options: List<AnswerOption>,
         val timerMs: Long,
     ) : LiveShowEvent
 
     data class QuestionClosed(val index: Int) : LiveShowEvent
 
+    /** [optionCounts] is keyed by option id; an option nobody picked may be missing. */
     data class Reveal(
         val index: Int,
-        val correctOption: Int,
-        val optionCounts: List<Long>,
+        val correctOptionId: String,
+        val optionCounts: Map<String, Long>,
         val playersRemaining: Long,
     ) : LiveShowEvent
 
