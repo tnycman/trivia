@@ -38,6 +38,7 @@ build/
 local.properties
 *.keystore
 *.jks
+keystore.properties
 # Owner's local host video for the live-show demo: never committed
 /android/app/src/debug/assets/
 

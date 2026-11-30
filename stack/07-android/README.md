@@ -75,12 +75,13 @@ The native Android client. It has the same features as iOS and must hold its fra
 - Generated protocol code lives only in `core:protocol`.
 - All dependencies come from `libs.versions.toml`. Renovate keeps it current.
 - Lint, detekt and ktlint must pass in CI.
+- Google Play builds use Play App Signing; Google holds the app signing key. The upload key lives only in GitHub secrets (environment `play-internal`) and a git-ignored `android/keystore.properties`. Until option B, Play gets only the owner-only `internal` build type (OP-9, research 22).
 
 ## Code
 [`android/`](../../android/)
 
 ## Sources
-[docs/research/04-native-mobile.md](../../docs/research/04-native-mobile.md)
+[docs/research/04-native-mobile.md](../../docs/research/04-native-mobile.md), [docs/research/22-android-play-internal-testing.md](../../docs/research/22-android-play-internal-testing.md)
 
 ## TV companion mode (ADR-0010)
 A "Watching on TV" toggle on the live screen mutes and minimises the video, or switches to the IVS audio-only rendition if cues are carried there (to verify in Phase 2a). It keeps receiving cues, so the question overlay, timer and answers work normally while the player watches the show on TV.
