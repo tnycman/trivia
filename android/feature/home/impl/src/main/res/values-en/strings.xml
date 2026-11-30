@@ -11,4 +11,21 @@
     <string name="home_minutes">min</string>
     <string name="home_seconds">sec</string>
     <string name="home_sign_out">Sign out</string>
+    <string name="home_how_to_play">How to play</string>
+    <string name="how_to_play_title">How to play</string>
+    <string-array name="how_to_play_rules">
+        <item>It\'s free to play.</item>
+        <item>One live show a week. The next one is on the home screen.</item>
+        <item>12 questions, 3 answers each.</item>
+        <item>Answer before the timer on screen runs out.</item>
+        <item>A wrong or missed answer takes you out of the race for the prize.</item>
+        <item>You get one extra life per show. Use it when the answer is revealed. It doesn\'t work on question 12, or on a question that started before you joined.</item>
+        <item>Everyone who gets all 12 right splits the prize equally. There are no draws.</item>
+        <item>Join late and you play along from the next question, but you can\'t win.</item>
+        <item>You must be 18 or over. Winners show ID before they\'re paid.</item>
+        <item>One prize account per phone.</item>
+        <item>Prizes are paid and collected only in Albania.</item>
+    </string-array>
+    <string name="how_to_play_not_official">This is a short guide, not the official rules.</string>
+    <string name="how_to_play_back">Back</string>
 </resources>
