@@ -22,7 +22,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 /** Home: the next show's countdown and prize (PLAN Phase 1). */
 @Composable
-fun HomeRoute(onJoin: () -> Unit, viewModel: HomeViewModel = hiltViewModel()) {
+fun HomeRoute(onJoin: () -> Unit, onHowToPlay: () -> Unit, viewModel: HomeViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     Column(
         Modifier.fillMaxSize().padding(TokensBase.spaceLg),
@@ -33,6 +33,7 @@ fun HomeRoute(onJoin: () -> Unit, viewModel: HomeViewModel = hiltViewModel()) {
             HomeState.Loading -> Unit
             is HomeState.Ready -> current.show?.let { NextShowDetails(it, onJoin) } ?: NoShow()
         }
+        TextButton(onClick = onHowToPlay) { Text(stringResource(R.string.home_how_to_play)) }
         TextButton(onClick = viewModel::signOut) { Text(stringResource(R.string.home_sign_out)) }
     }
 }

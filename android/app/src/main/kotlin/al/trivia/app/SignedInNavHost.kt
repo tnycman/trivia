@@ -1,6 +1,7 @@
 package al.trivia.app
 
 import al.trivia.feature.home.impl.HomeRoute
+import al.trivia.feature.home.impl.HowToPlayRoute
 import al.trivia.feature.liveshow.impl.LiveShowRoute
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,13 +17,17 @@ import androidx.navigation.compose.rememberNavController
 
 private const val HOME = "home"
 private const val LIVE = "live"
+private const val HOW_TO_PLAY = "how-to-play"
 
-/** Home, then the live show; each visit to the show gets its own ViewModel, cleared when it is popped. */
+/** Home, How to play, and the live show; each visit to the show gets its own ViewModel, cleared when it is popped. */
 @Composable
 internal fun SignedInNavHost() {
     val nav = rememberNavController()
     NavHost(nav, startDestination = HOME) {
-        composable(HOME) { WithLanguageSwitch { HomeRoute(onJoin = { nav.navigate(LIVE) }) } }
+        composable(HOME) {
+            WithLanguageSwitch { HomeRoute(onJoin = { nav.navigate(LIVE) }, onHowToPlay = { nav.navigate(HOW_TO_PLAY) }) }
+        }
+        composable(HOW_TO_PLAY) { WithLanguageSwitch { HowToPlayRoute(onBack = { nav.popBackStack() }) } }
         composable(LIVE) { LiveShowRoute(onLeave = { nav.popBackStack() }) }
     }
 }

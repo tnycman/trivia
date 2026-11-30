@@ -12,4 +12,22 @@
     <string name="home_minutes">min</string>
     <string name="home_seconds">sek</string>
     <string name="home_sign_out">Dil</string>
+    <string name="home_how_to_play">Si luhet</string>
+    <!-- Rules from research 20; each line traces to a settled register row. -->
+    <string name="how_to_play_title">Si luhet</string>
+    <string-array name="how_to_play_rules">
+        <item>Loja është falas.</item>
+        <item>Një shfaqje live çdo javë. E radhës shfaqet në faqen kryesore.</item>
+        <item>12 pyetje, me 3 përgjigje secila.</item>
+        <item>Përgjigju para se të mbarojë koha në ekran.</item>
+        <item>Një përgjigje e gabuar ose e humbur të nxjerr nga gara për çmimin.</item>
+        <item>Ke një jetë shtesë në çdo shfaqje. Përdore kur zbulohet përgjigjja. Nuk vlen për pyetjen 12, as për një pyetje që nisi para se të hyje.</item>
+        <item>Kush i qëllon të 12 pyetjet e ndan çmimin në pjesë të barabarta. Nuk ka short.</item>
+        <item>Nëse hyn me vonesë, luan për qejf nga pyetja tjetër, por nuk mund të fitosh.</item>
+        <item>Duhet të jesh 18 vjeç e lart. Fituesit tregojnë një dokument identiteti para pagesës.</item>
+        <item>Një llogari me çmime për çdo telefon.</item>
+        <item>Çmimet paguhen dhe tërhiqen vetëm në Shqipëri.</item>
+    </string-array>
+    <string name="how_to_play_not_official">Ky është një udhëzues i shkurtër, jo rregullat zyrtare.</string>
+    <string name="how_to_play_back">Kthehu</string>
 </resources>
