@@ -56,7 +56,8 @@ class SignInViewModel @Inject constructor(
         when (val outcome = signIn.verify(current.otpRequestId, current.code)) {
             is VerifyOutcome.SignedIn -> {
                 session.signedIn(outcome.session)
-                mutableState.update { it.copy(step = SignInStep.Done) }
+                resendTimer?.cancel()
+                mutableState.value = SignInState()
             }
             VerifyOutcome.WrongCode -> fail(SignInError.WrongCode)
             VerifyOutcome.TooManyAttempts -> fail(SignInError.TooManyAttempts)

@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
-/** Phone, then code, then signed in (PLAN Phase 1, ID-1, ID-2). */
+/** Phone, then code; the app shows home once the session is saved (PLAN Phase 1, ID-1, ID-2). */
 @Composable
 fun SignInRoute(viewModel: SignInViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -36,7 +36,6 @@ fun SignInRoute(viewModel: SignInViewModel = hiltViewModel()) {
                 onResend = { viewModel.sendCode(locale) },
                 onChangeNumber = viewModel::changeNumber,
             )
-            SignInStep.Done -> Text(stringResource(R.string.sign_in_done))
         }
         state.error?.let { Text(stringResource(it.messageRes()), color = MaterialTheme.colorScheme.error) }
     }

@@ -14,7 +14,6 @@
     <string name="resend">Dërgo kodin përsëri</string>
     <string name="resend_in">Dërgo përsëri pas %1$d s</string>
     <string name="change_number">Ndrysho numrin</string>
-    <string name="sign_in_done">Hyrja u krye me sukses.</string>
     <string name="error_rate_limited">Shumë kërkesa. Provo përsëri pak më vonë.</string>
     <string name="error_number_not_allowed">Ky numër nuk mund të përdoret. Përdor një numër celulari.</string>
     <string name="error_signups_paused">Regjistrimet e reja janë ndalur përkohësisht.</string>

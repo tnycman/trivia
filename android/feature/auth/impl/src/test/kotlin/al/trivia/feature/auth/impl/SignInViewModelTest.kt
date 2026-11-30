@@ -84,13 +84,14 @@ class SignInViewModelTest {
     }
 
     @Test
-    fun verifySavesOnlyTheRefreshTokenAndFinishes() {
+    fun verifySavesOnlyTheRefreshTokenAndStartsAfresh() {
+        viewModel.onPhoneChange("+355691234567")
         viewModel.sendCode("sq-AL")
         viewModel.onCodeChange("12a3456789")
         assertEquals("123456", viewModel.state.value.code)
         viewModel.verify()
         assertEquals(StoredSession("u1", "refresh-1"), sessions.saved)
-        assertEquals(SignInStep.Done, viewModel.state.value.step)
+        assertEquals(SignInState(), viewModel.state.value)
     }
 
     @Test
