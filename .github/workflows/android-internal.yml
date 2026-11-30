@@ -1,0 +1,64 @@
+# Upload-signed app bundle for Play internal testing (research 22, option A). Started by hand on main only.
+name: android-internal
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: android-internal
+  cancel-in-progress: false
+
+jobs:
+  bundle:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: play-internal
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - name: Upload key from secrets (never logged, never kept)
+        env:
+          UPLOAD_KEYSTORE_BASE64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
+          UPLOAD_STORE_PASSWORD: ${{ secrets.UPLOAD_STORE_PASSWORD }}
+          UPLOAD_KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
+          UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+        run: |
+          printf '%s' "$UPLOAD_KEYSTORE_BASE64" | base64 -d > upload.jks
+          {
+            echo "storeFile=upload.jks"
+            echo "storePassword=$UPLOAD_STORE_PASSWORD"
+            echo "keyAlias=$UPLOAD_KEY_ALIAS"
+            echo "keyPassword=$UPLOAD_KEY_PASSWORD"
+          } > keystore.properties
+      - name: App bundle (versionCode = run number, always higher)
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+        run: ./gradlew :app:bundleInternal
+      - name: Check the bundle is signed with the upload key
+        run: |
+          for aab in app/build/outputs/bundle/internal/*.aab; do
+            jarsigner -verify "$aab" | tee /dev/stderr | grep -q "jar verified."
+          done
+      - name: Remove the key from the runner
+        if: always()
+        run: rm -f upload.jks keystore.properties
+      - name: Keep the bundle for upload to Play Console
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: app-internal-aab
+          path: android/app/build/outputs/bundle/internal/
+          if-no-files-found: error
+          retention-days: 7
