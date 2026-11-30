@@ -2,7 +2,7 @@ package al.trivia.feature.auth.impl
 
 import al.trivia.core.v1.OtpChannel
 
-enum class SignInStep { Phone, Code, Done }
+enum class SignInStep { Phone, Code }
 
 enum class SignInError { RateLimited, NumberNotAllowed, SignupsPaused, AttestationFailed, WrongCode, TooManyAttempts, Unavailable }
 

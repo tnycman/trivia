@@ -1,6 +1,7 @@
 package al.trivia.feature.auth.impl
 
 import al.trivia.core.attestation.IntegrityTokens
+import al.trivia.core.data.SessionManager
 import al.trivia.core.data.SignInRepository
 import al.trivia.core.datastore.Sessions
 import al.trivia.core.datastore.StoredSession
@@ -55,7 +56,7 @@ class SignInViewModelTest {
     @Before
     fun setUp() {
         Dispatchers.setMain(UnconfinedTestDispatcher())
-        viewModel = SignInViewModel(SignInRepository(auth, integrity), sessions)
+        viewModel = SignInViewModel(SignInRepository(auth, integrity), SessionManager(auth, sessions) { 0L })
     }
 
     @After
@@ -83,13 +84,14 @@ class SignInViewModelTest {
     }
 
     @Test
-    fun verifySavesOnlyTheRefreshTokenAndFinishes() {
+    fun verifySavesOnlyTheRefreshTokenAndStartsAfresh() {
+        viewModel.onPhoneChange("+355691234567")
         viewModel.sendCode("sq-AL")
         viewModel.onCodeChange("12a3456789")
         assertEquals("123456", viewModel.state.value.code)
         viewModel.verify()
         assertEquals(StoredSession("u1", "refresh-1"), sessions.saved)
-        assertEquals(SignInStep.Done, viewModel.state.value.step)
+        assertEquals(SignInState(), viewModel.state.value)
     }
 
     @Test

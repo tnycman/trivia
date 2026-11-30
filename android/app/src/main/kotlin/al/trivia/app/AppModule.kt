@@ -1,6 +1,7 @@
 package al.trivia.app
 
 import al.trivia.core.attestation.IntegrityTokens
+import al.trivia.core.data.SessionManager
 import al.trivia.core.data.SignInRepository
 import al.trivia.core.datastore.SessionStore
 import al.trivia.core.datastore.Sessions
@@ -11,6 +12,7 @@ import al.trivia.core.security.KeystoreDeviceKey
 import al.trivia.core.v1.AuthServiceClient
 import al.trivia.core.v1.AuthServiceClientInterface
 import android.content.Context
+import android.os.SystemClock
 import com.connectrpc.impl.ProtocolClient
 import dagger.Module
 import dagger.Provides
@@ -50,4 +52,10 @@ object AppModule {
     @Provides
     @Singleton
     fun sessions(@ApplicationContext context: Context): Sessions = SessionStore(context)
+
+    /** One per process: its lock is what keeps two refreshes from running at once (ID-11). */
+    @Provides
+    @Singleton
+    fun sessionManager(auth: AuthServiceClientInterface, sessions: Sessions): SessionManager =
+        SessionManager(auth, sessions, SystemClock::elapsedRealtime)
 }

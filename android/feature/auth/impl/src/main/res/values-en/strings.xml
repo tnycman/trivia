@@ -10,7 +10,6 @@
     <string name="resend">Send the code again</string>
     <string name="resend_in">Send again in %1$d s</string>
     <string name="change_number">Change number</string>
-    <string name="sign_in_done">You are signed in.</string>
     <string name="error_rate_limited">Too many requests. Try again a little later.</string>
     <string name="error_number_not_allowed">This number can\'t be used. Use a mobile number.</string>
     <string name="error_signups_paused">New sign-ups are paused for now.</string>
