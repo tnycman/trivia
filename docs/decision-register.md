@@ -29,6 +29,7 @@ Every choice that has to be settled before the build continues. Each row cites w
 | AC-8 | Late joiners | **Can join at any time and answer from the next question on** (play along; wording corrected 2026-11-26 to match SPEC §6.3, owner-confirmed). A question that opened before they joined counts as missed, and **an extra life cannot cover it**, so late joiners cannot win (see UF-4) | Owner choice | **SETTLED 2026-11-25** |
 | AC-9 | Answer timing tolerance (`L_max`) | 6 s latency allowance + 1.5 s upload grace, tuned from rehearsal data | As proposed; revisit after Phase 2a measurements | **SETTLED 2026-11-25** |
 | AC-10 | Jackpot finalists | **Private live video call with staff within 48 h of the show** (Tier C): ID check plus 2–3 fresh questions on the same timer. The producer may choose on-air verification for sponsor shows | — | **SETTLED 2026-11-25** |
+| AC-11 | Android phones without Google Play | **Not at launch.** The app ships on Google Play and the App Store only; sign-up keeps refusing a missing device check (no attestation, no OTP). Upper bound from StatCounter page views: Huawei about 0.5% or less in AL and XK, 2–3% in MK. Revisit after launch with real data, MK first. Rejected for now: AppGallery plus Huawei SysIntegrity, prize-eligible or points-only | Owner choice; [research 23](research/23-android-without-google-play.md) | **SETTLED 2026-11-30** |
 
 ## B. Identity and sign-in
 
